@@ -29,7 +29,25 @@ const counts = computed(() => Object.fromEntries(mentorTypes.map((m) => [m.id, c
       eyebrow-lang="en"
       :title="t('outstanding.title', { year })"
       :lead="t('outstanding.lead', { n: outstanding.length })"
-    />
+    >
+      <template #aside>
+        <div class="award-history">
+          <a
+            href="https://love.adm.ncu.edu.tw/NCU_counsel/tutor-award-2"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--ghost award-history__link"
+            aria-describedby="award-history-description"
+          >
+            <span>{{ t('outstanding.historyLink') }}</span>
+            <span class="award-history__window">{{ t('common.newWindow') }}</span>
+          </a>
+          <p id="award-history-description" class="award-history__description">
+            {{ t('outstanding.historyDescription') }}
+          </p>
+        </div>
+      </template>
+    </PageHero>
 
     <section class="section section--white">
       <div class="wrap">
@@ -64,6 +82,25 @@ const counts = computed(() => Object.fromEntries(mentorTypes.map((m) => [m.id, c
 </template>
 
 <style scoped>
+.award-history { text-align: right; }
+.award-history__link {
+  max-width: 100%;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 4px;
+  font-size: 1rem;
+}
+.award-history__window { font-size: 0.875rem; }
+.award-history__description {
+  margin: 12px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.8;
+  color: var(--ink-2);
+}
+@media (max-width: 960px) {
+  .award-history { text-align: left; }
+}
+
 /* 導師照片為 AI 生成：極小的字、靠右，不搶畫面 */
 .ai-note { margin: 10px 0 0; text-align: right; font-size: 11.5px; color: var(--ink-3); }
 .grid-4 { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }

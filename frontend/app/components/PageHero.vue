@@ -20,15 +20,18 @@ defineProps<{
       ...(accentText ? { '--accent-text': accentText } : {}),
     }"
   >
-    <div class="wrap">
-      <p v-if="eyebrow" class="phero__eyebrow" :lang="eyebrowLang || undefined">{{ eyebrow }}</p>
-      <div v-if="$slots.action" class="phero__head">
-        <h1 class="phero__title">{{ title }}</h1>
-        <div class="phero__action"><slot name="action" /></div>
+    <div class="wrap" :class="{ 'phero__layout': $slots.aside }">
+      <div class="phero__intro">
+        <p v-if="eyebrow" class="phero__eyebrow" :lang="eyebrowLang || undefined">{{ eyebrow }}</p>
+        <div v-if="$slots.action" class="phero__head">
+          <h1 class="phero__title">{{ title }}</h1>
+          <div class="phero__action"><slot name="action" /></div>
+        </div>
+        <h1 v-else class="phero__title">{{ title }}</h1>
+        <p v-if="lead" class="phero__lead">{{ lead }}</p>
+        <slot />
       </div>
-      <h1 v-else class="phero__title">{{ title }}</h1>
-      <p v-if="lead" class="phero__lead">{{ lead }}</p>
-      <slot />
+      <div v-if="$slots.aside" class="phero__aside"><slot name="aside" /></div>
     </div>
   </section>
 </template>
@@ -75,5 +78,15 @@ defineProps<{
   font-size: 15.5px;
   line-height: 2;
   color: var(--ink-2);
+}
+.phero__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: center;
+  gap: 24px 48px;
+}
+.phero__intro, .phero__aside { min-width: 0; }
+@media (max-width: 960px) {
+  .phero__layout { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

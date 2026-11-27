@@ -124,6 +124,8 @@
     "eyebrow": "OUTSTANDING MENTORS",
     "title": "Outstanding Mentors, {year}",
     "lead": "{n} outstanding mentors this academic year, drawn from all five mentoring programs.",
+    "historyLink": "Past Award Recipients",
+    "historyDescription": "Visit the Counseling Center website to browse outstanding specialized mentor award recipients by academic year (in Chinese).",
     "listHeading": "List of outstanding mentors",
     "filterLabel": "Filter outstanding mentors by program",
     "readReflection": "Mentoring reflection",

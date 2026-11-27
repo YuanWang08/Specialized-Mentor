@@ -124,6 +124,8 @@
     "eyebrow": "OUTSTANDING MENTORS",
     "title": "{year}傑出專項導師",
     "lead": "本學年共 {n} 位傑出專項導師，來自五類專項輔導領域。",
+    "historyLink": "歷年得獎名單",
+    "historyDescription": "前往諮商中心，依學年度查詢傑出專項輔導導師得獎名單。",
     "listHeading": "傑出導師列表",
     "filterLabel": "依導師類別篩選傑出導師",
     "readReflection": "輔導心語",
